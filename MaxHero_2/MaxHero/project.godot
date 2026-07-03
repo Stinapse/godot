@@ -1,0 +1,25 @@
+; Engine configuration file.
+; Progetto: RoomBattler - idle auto-battler in una stanza
+
+config_version=5
+
+[application]
+
+config/name="MaxHero"
+run/main_scene="res://scenes/World3D.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/handheld/orientation="portrait"
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true

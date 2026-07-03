@@ -1,0 +1,189 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/HeroView.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/MobView.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/BackgroundView.gd" id="4"]
+
+[node name="Main" type="Control"]
+layout_mode=3
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+script=ExtResource("1")
+
+[node name="Root" type="VBoxContainer" parent="."]
+layout_mode=1
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+offset_left=16.0
+offset_top=16.0
+offset_right=-16.0
+offset_bottom=-16.0
+theme_override_constants/separation=8
+
+[node name="TopBar" type="HBoxContainer" parent="Root"]
+layout_mode=2
+
+[node name="LvlLabel" type="Label" parent="Root/TopBar"]
+layout_mode=2
+size_flags_horizontal=3
+text="Eroe — Lv 1"
+
+[node name="GoldLabel" type="Label" parent="Root/TopBar"]
+layout_mode=2
+horizontal_alignment=2
+text="Oro: 0"
+
+[node name="HPBar" type="ProgressBar" parent="Root"]
+layout_mode=2
+max_value=100.0
+value=100.0
+show_percentage=false
+
+[node name="XPBar" type="ProgressBar" parent="Root"]
+layout_mode=2
+max_value=100.0
+value=0.0
+show_percentage=false
+
+[node name="EquipRow" type="GridContainer" parent="Root"]
+layout_mode=2
+columns=4
+theme_override_constants/h_separation=10
+
+[node name="WeaponLabel" type="Label" parent="Root/EquipRow"]
+layout_mode=2
+theme_override_font_sizes/font_size=12
+text="Arma: -"
+
+[node name="ArmorLabel" type="Label" parent="Root/EquipRow"]
+layout_mode=2
+theme_override_font_sizes/font_size=12
+text="Armatura: -"
+
+[node name="AmuletLabel" type="Label" parent="Root/EquipRow"]
+layout_mode=2
+theme_override_font_sizes/font_size=12
+text="Amuleto: -"
+
+[node name="BootsLabel" type="Label" parent="Root/EquipRow"]
+layout_mode=2
+theme_override_font_sizes/font_size=12
+text="Stivali: -"
+
+[node name="KillInfo" type="Label" parent="Root"]
+layout_mode=2
+theme_override_font_sizes/font_size=12
+text="Uccisioni: 0 — Prossimo boss tra 8"
+
+[node name="ArenaPanel" type="PanelContainer" parent="Root"]
+layout_mode=2
+size_flags_vertical=3
+
+[node name="Arena" type="Control" parent="Root/ArenaPanel"]
+layout_mode=2
+clip_contents=true
+
+[node name="BackgroundView" type="Control" parent="Root/ArenaPanel/Arena"]
+layout_mode=1
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+script=ExtResource("4")
+
+[node name="HeroView" type="Control" parent="Root/ArenaPanel/Arena"]
+custom_minimum_size=Vector2(70, 100)
+script=ExtResource("2")
+
+[node name="MobView" type="Control" parent="Root/ArenaPanel/Arena"]
+custom_minimum_size=Vector2(70, 70)
+script=ExtResource("3")
+
+[node name="ControlsBar" type="HBoxContainer" parent="Root"]
+layout_mode=2
+custom_minimum_size=Vector2(0, 150)
+
+[node name="MoveBox" type="GridContainer" parent="Root/ControlsBar"]
+layout_mode=2
+size_flags_horizontal=1
+size_flags_vertical=4
+columns=3
+theme_override_constants/h_separation=4
+theme_override_constants/v_separation=4
+
+[node name="Sp1" type="Control" parent="Root/ControlsBar/MoveBox"]
+custom_minimum_size=Vector2(48, 48)
+layout_mode=2
+
+[node name="UpBtn" type="Button" parent="Root/ControlsBar/MoveBox"]
+custom_minimum_size=Vector2(48, 48)
+layout_mode=2
+text="▲"
+
+[node name="Sp2" type="Control" parent="Root/ControlsBar/MoveBox"]
+custom_minimum_size=Vector2(48, 48)
+layout_mode=2
+
+[node name="LeftBtn" type="Button" parent="Root/ControlsBar/MoveBox"]
+custom_minimum_size=Vector2(48, 48)
+layout_mode=2
+text="◀"
+
+[node name="CenterSp" type="Control" parent="Root/ControlsBar/MoveBox"]
+custom_minimum_size=Vector2(48, 48)
+layout_mode=2
+
+[node name="RightBtn" type="Button" parent="Root/ControlsBar/MoveBox"]
+custom_minimum_size=Vector2(48, 48)
+layout_mode=2
+text="▶"
+
+[node name="Sp3" type="Control" parent="Root/ControlsBar/MoveBox"]
+custom_minimum_size=Vector2(48, 48)
+layout_mode=2
+
+[node name="DownBtn" type="Button" parent="Root/ControlsBar/MoveBox"]
+custom_minimum_size=Vector2(48, 48)
+layout_mode=2
+text="▼"
+
+[node name="Sp4" type="Control" parent="Root/ControlsBar/MoveBox"]
+custom_minimum_size=Vector2(48, 48)
+layout_mode=2
+
+[node name="Spacer" type="Control" parent="Root/ControlsBar"]
+layout_mode=2
+size_flags_horizontal=3
+
+[node name="SkillsBox" type="VBoxContainer" parent="Root/ControlsBar"]
+layout_mode=2
+size_flags_horizontal=1
+size_flags_vertical=4
+theme_override_constants/separation=6
+
+[node name="Skill1Btn" type="Button" parent="Root/ControlsBar/SkillsBox"]
+custom_minimum_size=Vector2(120, 42)
+layout_mode=2
+text="Rapido"
+
+[node name="Skill2Btn" type="Button" parent="Root/ControlsBar/SkillsBox"]
+custom_minimum_size=Vector2(120, 42)
+layout_mode=2
+text="Pesante"
+
+[node name="Skill3Btn" type="Button" parent="Root/ControlsBar/SkillsBox"]
+custom_minimum_size=Vector2(120, 42)
+layout_mode=2
+text="Speciale"
+
+[node name="LogPanel" type="PanelContainer" parent="Root"]
+layout_mode=2
+custom_minimum_size=Vector2(0, 70)
+
+[node name="LogText" type="RichTextLabel" parent="Root/LogPanel"]
+layout_mode=2
+scroll_following=true
+bbcode_enabled=true
+theme_override_font_sizes/normal_font_size=12
